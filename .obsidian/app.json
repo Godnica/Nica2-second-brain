@@ -1,4 +1,10 @@
 {
-  "promptDelete": false,
-  "alwaysUpdateLinks": true
+  "alwaysUpdateLinks": true,
+  "userIgnoreFilters": [
+    "scripts/",
+    "tests/",
+    "models/",
+    "output/",
+    ".claude/"
+  ]
 }

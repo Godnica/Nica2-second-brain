@@ -1,0 +1,10 @@
+{
+  "items": [
+    {"type": "file", "path": "Welcome.md", "title": "Welcome"},
+    {"type": "file", "path": "index.md", "title": "Index"},
+    {"type": "file", "path": "Bases/Projects.base", "title": "Projects"},
+    {"type": "file", "path": "Bases/Tasks.base", "title": "Tasks"},
+    {"type": "file", "path": "Bases/People.base", "title": "People"},
+    {"type": "file", "path": "Bases/Daily.base", "title": "Daily notes"}
+  ]
+}

@@ -166,7 +166,7 @@ def check_orphans(notes: dict) -> list:
             folder_key = parts[0].lower() if "/" in rel else ""
         if folder_key in skip_folders:
             continue
-        if rel in ("Home.md", "CLAUDE.md", "SOUL.md", "CRITICAL_FACTS.md", "index.md", "README.md"):
+        if rel in ("Welcome.md", "CLAUDE.md", "SOUL.md", "CRITICAL_FACTS.md", "index.md", "README.md"):
             continue
         stem_lower = note["stem"].lower()
         stem_norm = stem_lower.replace("-", " ").replace("_", " ")
@@ -219,7 +219,7 @@ def check_missing_frontmatter(notes: dict) -> list:
         parts = [p.lower() for p in rel.split("/")]
         if any(s in parts for s in skip):
             continue
-        if rel in ("Home.md", "CLAUDE.md", "CRITICAL_FACTS.md", "index.md", "README.md"):
+        if rel in ("Welcome.md", "CLAUDE.md", "SOUL.md", "CRITICAL_FACTS.md", "index.md", "README.md"):
             continue
         if note.get("code_fence_wrapped"):
             # Reported by check_code_fence_wrapped instead. The frontmatter exists but is
@@ -328,7 +328,7 @@ def check_broken_links(notes: dict, vault: Path) -> list:
             def try_resolve(candidate_link: str) -> bool:
                 # Take the last path segment. Try it UNSTRIPPED first — the indexed
                 # "stem" is `Path.stem`, which only removes the FINAL ".md" extension,
-                # so a note literally titled "... su CLAUDE.md" has stem "... su
+                # so a note literally titled "... on CLAUDE.md" has stem "... on
                 # CLAUDE.md" (the trailing ".md" is part of the title, not stripped).
                 # Only fall back to stripping a trailing ".md" from the link text for
                 # the separate case of a wikilink that mistakenly included the real
