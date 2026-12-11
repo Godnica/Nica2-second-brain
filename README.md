@@ -51,7 +51,7 @@ Claude receives exactly this and fixes the note before answering you. Changing a
 | [Claude Code](https://code.claude.com/docs) with a Claude account | the one who writes the vault | yes |
 | Python 3.10+ and `pip` | hooks, validator, setup | yes |
 | git | history of your vault, change detection in the hooks | yes |
-| [Obsidian](https://obsidian.md) 1.9 or newer | reading and editing the vault; Bases need 1.9 | recommended |
+| [Obsidian](https://obsidian.md) 1.9.10 or newer | reading and editing the vault; the Bases views need it (their syntax changed during 1.9) | recommended |
 | [Ollama](https://ollama.com) | semantic half of the optional graph search | no |
 
 Linux and macOS are supported. On Windows use WSL.
@@ -61,7 +61,7 @@ Linux and macOS are supported. On Windows use WSL.
 **1. Make your own private copy.** Your vault will hold personal data, so it must not be a public fork. On GitHub, *Use this template* → *Create a new repository* → **Private**, then clone it. Or without GitHub:
 
 ```bash
-git clone https://github.com/OWNER/Nica2-second-brain.git my-second-brain
+git clone https://github.com/Godnica/Nica2-second-brain.git my-second-brain
 ```
 
 ```bash
@@ -190,7 +190,7 @@ It creates a virtualenv, installs the packages, pulls the embedding model if Oll
 Your vault is a separate repository, so template improvements come in as a merge:
 
 ```bash
-git remote add template https://github.com/OWNER/Nica2-second-brain.git
+git remote add template https://github.com/Godnica/Nica2-second-brain.git
 ```
 
 ```bash
@@ -221,4 +221,4 @@ Your notes never conflict (they do not exist in the template). Conflicts can app
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE). The `json-canvas` skill is adapted from [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills), MIT, Copyright (c) 2026 Steph Ango: its license is in [.claude/skills/json-canvas/LICENSE](.claude/skills/json-canvas/LICENSE).

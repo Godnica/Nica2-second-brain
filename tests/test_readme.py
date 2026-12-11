@@ -47,3 +47,7 @@ def test_setup_connector_names_exist():
     import setup
     for name in re.findall(r"setup\.py add ([\w-]+)", README):
         assert name in setup.CATALOG, name
+
+
+def test_no_placeholders_left():
+    assert "OWNER/" not in README
