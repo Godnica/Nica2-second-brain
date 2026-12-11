@@ -5,6 +5,7 @@
     python3 scripts/setup.py status     what is configured, without showing any secret
     python3 scripts/setup.py add <name> add one connector of the catalog (e.g. github)
     python3 scripts/setup.py remove <name>
+    python3 scripts/setup.py cron [--show | --remove]   optional scheduled jobs (scripts/cron_jobs.py)
 
 Where things go (all three files are in .gitignore):
 - .env: settings for the scripts (notifications, Ollama). Claude Code does not read it.
@@ -216,6 +217,7 @@ def wizard(root: Path = ROOT) -> int:
             add(name, root)
     print("\n== Done\n  " + "\n  ".join(status(root)))
     print("\nNext: open this folder in Claude Code (`claude`); the first session starts the onboarding.")
+    print("Later, if you want scheduled briefings and reviews: python3 scripts/setup.py cron")
     return 0
 
 
@@ -232,6 +234,9 @@ def main(argv: list[str]) -> int:
         add_server("second-brain-graph", graph_config())
         print(f"    second-brain-graph registered in {MCP_FILE}")
         return 0
+    if cmd == "cron":
+        import cron_jobs
+        return cron_jobs.main(args)
     if cmd == "remove" and len(args) == 1:
         print("removed" if remove_server(args[0]) else f"no server '{args[0]}' in {MCP_FILE}")
         return 0
@@ -240,4 +245,8 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except (EOFError, KeyboardInterrupt):
+        print("\nStopped: what was already confirmed is saved, nothing else changed.")
+        sys.exit(130)

@@ -37,9 +37,19 @@ To add an agent: copy `morning-briefing.md`, change `name` and `description`, gi
 
 `setup.py` (run it in a terminal, not through Claude: it asks for keys with hidden input) checks the prerequisites, creates `.env` from `.env.example`, and walks through the connector catalog: claude.ai connectors (Gmail, Google Calendar, Google Drive: no key, switched on in the claude.ai account), the local graph search (`graph/install.sh`), remote MCP servers with a key (GitHub). Keys are written into `.mcp.json` (mode 0600) and the chosen servers are pre-approved in `.claude/settings.local.json`; all three files are in `.gitignore`, and `.claude/settings.json` denies Claude reading `.env` and `.mcp.json`. `status` shows what is configured without secrets; `add <name>` / `remove <name>` change one connector. Any MCP server outside the catalog: `claude mcp add --scope project ...`.
 
+## Automation (optional)
+
+`setup.py cron` puts the jobs you choose in your crontab, with the times you choose: `morning-briefing`, `nightly-review`, `weekly-review`, `health-check`, and `graph-rebuild` when the graph layer is installed. They sit in one block between two marker lines that carry the vault's path: re-running replaces the block, `cron --remove` deletes it, `cron --show` lists it, and the rest of your crontab is never touched. Every run goes through `run-agent.sh` / `run-command.sh`, so its reply lands in `output/agents/` and, if `.env` sets it, in `SECOND_BRAIN_NOTIFY_CMD`.
+
+Run each job once by hand before scheduling it: unattended runs use the Claude Code login of your user and cannot answer prompts. Cron only fires while the machine is on and awake; alternatives:
+
+- **macOS:** cron works, but a sleeping Mac skips the job. A launchd agent with `StartCalendarInterval` runs it at wake instead.
+- **Claude desktop app:** scheduled tasks run a prompt on your computer while the app is open, e.g. "run `bash scripts/run-agent.sh morning-briefing` in <vault path>".
+- **An always-on machine** (home server, small VPS) with a clone of the vault, kept in sync with git: the most reliable, and the one cron was written for.
+
 ## Main scripts
 
-- `setup.py` — guided setup of prerequisites, `.env` and connectors (see above).
+- `setup.py` — guided setup of prerequisites, `.env` and connectors; `setup.py cron` for scheduled jobs (`cron_jobs.py`).
 - `new_note.py <type> "<title>"` — creates a note from its model (folder, name, frontmatter; for `project` also the board); `--list` shows the types.
 - `onboarding.py` — turns the `/onboarding` interview (a JSON of answers) into `SOUL.md`, `CRITICAL_FACTS.md`, the owner's person note and their projects; validates everything on a scratch copy before writing; `example` prints the answers format.
 - `validate_vault.py` — validator (`<file>` | `--changed` | `--all`).
