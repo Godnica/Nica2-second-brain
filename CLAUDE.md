@@ -38,7 +38,12 @@ Before declaring a bug, drafting a fix or writing about how something works: rea
 
 ## Searching the vault
 
-When the owner asks what the vault knows about a topic ("what do we have on X", "where did I write Y"), use the `obsidian-find` skill. When you search on your own, to answer or before writing, use `grep`/Glob over `wiki/` and `Research/`; with a known path or name, `Read` it directly. `index.md` is the catalog by type: use it to list (all projects, all people), not to search.
+When the owner asks what the vault knows about a topic ("what do we have on X", "where did I write Y"), use the `obsidian-find` skill. When you search on your own, to answer or before writing:
+
+- **With the graph layer** (the `graph_search`, `graph_rag`, `graph_query`, `graph_neighbors` tools are available; installed with `scripts/graph/install.sh`): use them first. `graph_search` for a topic (by meaning, not only by word), `graph_rag` for a question that needs the surrounding notes, `graph_query` for structured lists (`{"type": "task", "done": false, "in_project": "wiki/projects/X.md"}`), `graph_neighbors` for what is linked to a note. Hits are compact: `Read` the id for the whole note. Fall back to `grep` only if the graph finds nothing relevant.
+- **Without it**: `grep`/Glob over `wiki/` and `Research/`, names first (file names and `aliases`), then content.
+
+The graph is derived data, never the source of truth: if it disagrees with the files, the files win (`scripts/graph/run.sh build --full` rebuilds it). With a known path or name, `Read` it directly. `index.md` is the catalog by type: use it to list (all projects, all people), not to search.
 
 ## Propagation
 

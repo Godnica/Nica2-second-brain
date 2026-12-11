@@ -24,6 +24,15 @@ Agents live in `.claude/agents/<name>.md`: a frontmatter (`name`, `description`,
 
 To add an agent: copy `morning-briefing.md`, change `name` and `description`, give it the narrowest `tools:` that does the job (unattended runs skip permission prompts), use `model: sonnet` for reading and summarizing, `opus` for work that writes to the vault, and start the body by reading `CRITICAL_FACTS.md`. Use `status`/`priority` values only from the models: a test checks it.
 
+## Graph layer (optional)
+
+`scripts/graph/` builds `graph.db` (SQLite with FTS5 + sqlite-vec), a graph **derived** from the markdown: nodes are notes and board tasks, edges are wikilinks and `related-*` fields. It is served to Claude by an MCP server with four read-only tools (`graph_search`, `graph_rag`, `graph_query`, `graph_neighbors`). Extraction is deterministic (no LLM); only the semantic half of the search uses a local embedding model through Ollama, and without Ollama search degrades to lexical.
+
+- `graph/install.sh` — venv, packages, Ollama model, first build, `.mcp.json` entry. Safe to re-run.
+- `graph/run.sh build --full | --incremental` — rebuild (full builds swap in atomically: readers never see a partial DB). The Stop hook runs an incremental build in the background after every turn that changes notes.
+- Settings: `SECOND_BRAIN_EMBED_MODEL` / `SECOND_BRAIN_EMBED_DIM` (change both, then `build --full`), `OLLAMA_URL`.
+- Tests: `scripts/graph/.venv/bin/python -m pytest -q tests` (the graph tests are skipped under a Python without the graph packages).
+
 ## Main scripts
 
 - `new_note.py <type> "<title>"` — creates a note from its model (folder, name, frontmatter; for `project` also the board); `--list` shows the types.

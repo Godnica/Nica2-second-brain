@@ -8,6 +8,7 @@ Runs after validate_vault.py --hook (same command in .claude/settings.json) and 
 - Today's daily note: links to the turn's new notes the daily does not mention yet, under
   "## Notes created" (the daily is created from its model if missing).
 - index.md: build_index.py when the turn created or removed notes.
+- Optional graph layer: if scripts/graph is installed, an incremental rebuild in the background when notes changed.
 
 Never blocks: errors on stderr, exit 0, empty stdout.
 """
@@ -17,6 +18,7 @@ import datetime
 import fcntl
 import json
 import re
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -217,6 +219,19 @@ def run(event: dict, root: Path = ROOT, now: datetime.datetime | None = None) ->
         text, edits = build_index.sync(root, now.date())
         if edits:
             (root / "index.md").write_text(text, encoding="utf-8")
+    if any(r.endswith(".md") and r.startswith(NOTE_ROOTS + ("docs/",)) for r in changes):
+        refresh_graph(root)
+
+
+def refresh_graph(root: Path = ROOT) -> bool:
+    """Incremental graph rebuild, detached: the turn does not wait for embeddings. No-op without the graph layer."""
+    graph = root / "scripts" / "graph"
+    if not ((graph / ".venv").is_dir() and (graph / "graph.db").is_file()):
+        return False
+    subprocess.Popen(["bash", str(graph / "run.sh"), "build", "--incremental"], cwd=root,
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     start_new_session=True)
+    return True
 
 
 def main() -> int:

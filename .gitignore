@@ -20,6 +20,8 @@ output/**
 __pycache__/
 *.pyc
 .venv/
+scripts/graph/graph.db*
+scripts/graph/graph.lock
 .pytest_cache/
 
 # Runtime

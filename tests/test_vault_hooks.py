@@ -351,3 +351,16 @@ def test_skills_use_new_note_types_that_exist():
     used = {m for p in (ROOT / ".claude/skills").glob("*/SKILL.md")
             for m in re.findall(r"new_note\.py ([a-z-]+) ", p.read_text(encoding="utf-8"))}
     assert used and used <= types, used - types
+
+
+def test_post_turn_refreshes_graph_only_when_installed(tmp_path, monkeypatch):
+    sys.path.insert(0, str(ROOT / "scripts" / "hooks"))
+    import post_turn
+    calls = []
+    monkeypatch.setattr(post_turn.subprocess, "Popen", lambda *a, **k: calls.append(a[0]))
+    assert post_turn.refresh_graph(tmp_path) is False and calls == []
+    graph = tmp_path / "scripts" / "graph"
+    (graph / ".venv").mkdir(parents=True)
+    (graph / "graph.db").write_bytes(b"")
+    assert post_turn.refresh_graph(tmp_path) is True
+    assert calls[0][-2:] == ["build", "--incremental"]

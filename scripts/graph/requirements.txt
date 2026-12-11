@@ -1,0 +1,6 @@
+# Optional graph layer (scripts/graph): hybrid search + MCP server. Installed by scripts/graph/install.sh.
+sqlite-vec==0.1.6
+mcp>=1.10,<2          # mcp 2.x renamed FastMCP; 1.2.0 breaks with current pydantic
+pyyaml>=6.0
+requests>=2.31
+pytest>=8.0
