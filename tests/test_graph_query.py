@@ -1,3 +1,7 @@
+import pytest
+
+pytest.importorskip("requests", reason="graph layer dependency: pip install -r scripts/graph/requirements.txt")
+
 from graph.store import open_db, upsert_node, upsert_edge, set_embedding
 from graph.extract import Node, Edge
 from graph import query

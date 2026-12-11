@@ -1,0 +1,4 @@
+This file marks the public template repository. While it exists, tests/test_template_clean.py
+checks that no personal data is tracked (SOUL.md, notes, raw sources, keys, personal paths).
+scripts/onboarding.py deletes it when it creates your vault: from then on your notes are yours
+and the check is off. Keep your own vault's repository private.

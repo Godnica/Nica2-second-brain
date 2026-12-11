@@ -282,6 +282,9 @@ def plan(answers: dict, root: Path = ROOT, day: datetime.date | None = None, for
     return files, skipped
 
 
+TEMPLATE_MARKER = ".template-repo"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -310,6 +313,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"wrote {rel}")
     for rel in skipped:
         print(f"kept {rel} (already exists)")
+    marker = ROOT / TEMPLATE_MARKER
+    if not args.dry_run and marker.exists():
+        marker.unlink()  # this is now someone's vault: the template's no-personal-data check is off
+        print(f"removed {TEMPLATE_MARKER} (template marker)")
     return 0
 
 

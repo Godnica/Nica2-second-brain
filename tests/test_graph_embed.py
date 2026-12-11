@@ -1,3 +1,7 @@
+import pytest
+
+pytest.importorskip("requests", reason="graph layer dependency: pip install -r scripts/graph/requirements.txt")
+
 from graph.extract import Node
 from graph import embed, config
 
