@@ -1,0 +1,341 @@
+{
+	"nodes": [
+		{
+			"id": "af448b9bf7008b5f",
+			"type": "group",
+			"x": -30,
+			"y": -30,
+			"width": 360,
+			"height": 176,
+			"label": "You",
+			"color": "6"
+		},
+		{
+			"id": "2e4d7d0fd58116b4",
+			"type": "group",
+			"x": 430,
+			"y": -30,
+			"width": 440,
+			"height": 756,
+			"label": "Claude Code",
+			"color": "5"
+		},
+		{
+			"id": "96d1415e9eddc01e",
+			"type": "group",
+			"x": 970,
+			"y": -30,
+			"width": 460,
+			"height": 756,
+			"label": "Deterministic engine: Python, no LLM",
+			"color": "4"
+		},
+		{
+			"id": "7be8821dc6a22d30",
+			"type": "group",
+			"x": 1530,
+			"y": -30,
+			"width": 400,
+			"height": 756,
+			"label": "Vault: Markdown in your git repo",
+			"color": "3"
+		},
+		{
+			"id": "c21062c1f2db94e0",
+			"type": "group",
+			"x": -30,
+			"y": 866,
+			"width": 1460,
+			"height": 176,
+			"label": "Optional, chosen at setup",
+			"color": "2"
+		},
+		{
+			"id": "8af56de68279cb6f",
+			"type": "text",
+			"x": 0,
+			"y": 0,
+			"width": 300,
+			"height": 116,
+			"text": "**You**\nTalk to Claude Code in the vault\nfolder: ideas, tasks, people,\nlinks, decisions.",
+			"color": "6"
+		},
+		{
+			"id": "caa155adf81fddd2",
+			"type": "text",
+			"x": 460,
+			"y": 0,
+			"width": 380,
+			"height": 116,
+			"text": "**Read every session**\n`CLAUDE.md`: the operating manual\n`CRITICAL_FACTS.md` + `SOUL.md`:\nwho you are (written at onboarding)",
+			"color": "5"
+		},
+		{
+			"id": "816f2b87d3d3be35",
+			"type": "text",
+			"x": 460,
+			"y": 166,
+			"width": 380,
+			"height": 116,
+			"text": "**Skills** (`.claude/skills/`)\n/obsidian-task, -capture, -person,\n-ingest, -find, -review, /research ...\npicked from what you say",
+			"color": "5"
+		},
+		{
+			"id": "e7052aeb5d20a740",
+			"type": "text",
+			"x": 460,
+			"y": 332,
+			"width": 380,
+			"height": 74,
+			"text": "**Agents** (`.claude/agents/`)\nmorning-briefing, nightly-review",
+			"color": "5"
+		},
+		{
+			"id": "5ba2688dffd71df8",
+			"type": "text",
+			"x": 1000,
+			"y": 0,
+			"width": 400,
+			"height": 116,
+			"text": "**models/<type>/**\n`schema.yaml`: fields, allowed values,\nrequired sections, folder\n`template.md`: the mould",
+			"color": "4"
+		},
+		{
+			"id": "21617de3c0d7576e",
+			"type": "text",
+			"x": 1000,
+			"y": 166,
+			"width": 400,
+			"height": 74,
+			"text": "**scripts/new_note.py**\nevery note is created from its model",
+			"color": "4"
+		},
+		{
+			"id": "c7e42d43b0a326f8",
+			"type": "text",
+			"x": 1000,
+			"y": 290,
+			"width": 400,
+			"height": 116,
+			"text": "**PreToolUse: guard_write.py**\n`Templates/` read-only, `raw/` append-only,\nmalformed names refused, near-\nduplicates flagged",
+			"color": "4"
+		},
+		{
+			"id": "e204d28a2874f612",
+			"type": "text",
+			"x": 1000,
+			"y": 456,
+			"width": 400,
+			"height": 95,
+			"text": "**Stop: validate_vault.py --hook**\nevery note the turn changed is checked:\nthe turn cannot end while one is invalid",
+			"color": "4"
+		},
+		{
+			"id": "21d8b0459ed03b33",
+			"type": "text",
+			"x": 1000,
+			"y": 601,
+			"width": 400,
+			"height": 95,
+			"text": "**Stop: post_turn.py**\nline in `Logs/`, links in today's daily,\n`index.md` refreshed, graph updated",
+			"color": "4"
+		},
+		{
+			"id": "d5ea4e40ddbfc76e",
+			"type": "text",
+			"x": 1560,
+			"y": 0,
+			"width": 340,
+			"height": 95,
+			"text": "**wiki/**\nprojects, boards, tasks, people,\nconcepts, decisions, ideas, daily ...",
+			"color": "3"
+		},
+		{
+			"id": "2c7bf1b777859b71",
+			"type": "text",
+			"x": 1560,
+			"y": 145,
+			"width": 340,
+			"height": 74,
+			"text": "**Research/**\n`Web/` and `Deep/` dossiers",
+			"color": "3"
+		},
+		{
+			"id": "ce15802a8c5e8e9d",
+			"type": "text",
+			"x": 1560,
+			"y": 269,
+			"width": 340,
+			"height": 74,
+			"text": "**raw/**\nsources you ingest (out of git)",
+			"color": "3"
+		},
+		{
+			"id": "474c797713f37901",
+			"type": "text",
+			"x": 1560,
+			"y": 393,
+			"width": 340,
+			"height": 95,
+			"text": "**Logs/ + index.md**\nwhat changed each turn,\ncatalog by type",
+			"color": "3"
+		},
+		{
+			"id": "d8428953fdd7537c",
+			"type": "text",
+			"x": 0,
+			"y": 896,
+			"width": 300,
+			"height": 116,
+			"text": "**Connectors**\nGmail, Calendar, Drive, GitHub\n(`setup.py add <name>`)",
+			"color": "2"
+		},
+		{
+			"id": "02f919145acd5795",
+			"type": "text",
+			"x": 460,
+			"y": 896,
+			"width": 380,
+			"height": 116,
+			"text": "**cron / run-agent.sh**\nbriefing, nightly review,\nweekly review, health check",
+			"color": "2"
+		},
+		{
+			"id": "29a184b65cab5776",
+			"type": "text",
+			"x": 1000,
+			"y": 896,
+			"width": 400,
+			"height": 116,
+			"text": "**Graph search** (local MCP server)\nindexes notes and tasks as a graph,\nplus embeddings via Ollama:\nsearch by meaning",
+			"color": "2"
+		},
+		{
+			"id": "94517207d6864215",
+			"type": "text",
+			"x": 1560,
+			"y": 896,
+			"width": 340,
+			"height": 116,
+			"text": "**Obsidian**\nreads and edits the same files:\nBases tables, one board per project,\ngraph view",
+			"color": "6"
+		}
+	],
+	"edges": [
+		{
+			"id": "937a31ca9b91713c",
+			"fromNode": "8af56de68279cb6f",
+			"fromSide": "right",
+			"toNode": "816f2b87d3d3be35",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"label": "you just talk"
+		},
+		{
+			"id": "d81b122048e56d94",
+			"fromNode": "caa155adf81fddd2",
+			"fromSide": "bottom",
+			"toNode": "816f2b87d3d3be35",
+			"toSide": "top",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "f15c2ebba322a6a0",
+			"fromNode": "816f2b87d3d3be35",
+			"fromSide": "right",
+			"toNode": "21617de3c0d7576e",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"label": "create a note"
+		},
+		{
+			"id": "5784eb694cb195f9",
+			"fromNode": "816f2b87d3d3be35",
+			"fromSide": "right",
+			"toNode": "c7e42d43b0a326f8",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"label": "every Write / Edit"
+		},
+		{
+			"id": "6cdb3963564bd353",
+			"fromNode": "e204d28a2874f612",
+			"fromSide": "left",
+			"toNode": "2e4d7d0fd58116b4",
+			"toSide": "right",
+			"toEnd": "arrow",
+			"label": "invalid note: fix it\nbefore answering",
+			"color": "1"
+		},
+		{
+			"id": "5568f181703262fe",
+			"fromNode": "5ba2688dffd71df8",
+			"fromSide": "bottom",
+			"toNode": "21617de3c0d7576e",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "folder, name, frontmatter"
+		},
+		{
+			"id": "bed9ebdd7d37c80f",
+			"fromNode": "21617de3c0d7576e",
+			"fromSide": "right",
+			"toNode": "d5ea4e40ddbfc76e",
+			"toSide": "left",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "c147694689ea31a1",
+			"fromNode": "c7e42d43b0a326f8",
+			"fromSide": "right",
+			"toNode": "7be8821dc6a22d30",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"label": "allowed writes"
+		},
+		{
+			"id": "cddd2229e5c7d34c",
+			"fromNode": "21d8b0459ed03b33",
+			"fromSide": "right",
+			"toNode": "474c797713f37901",
+			"toSide": "left",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "7f8341c9d1d06d1f",
+			"fromNode": "7be8821dc6a22d30",
+			"fromSide": "bottom",
+			"toNode": "94517207d6864215",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "same files"
+		},
+		{
+			"id": "4d3dd86ffa403f52",
+			"fromNode": "29a184b65cab5776",
+			"fromSide": "top",
+			"toNode": "2e4d7d0fd58116b4",
+			"toSide": "bottom",
+			"toEnd": "arrow",
+			"label": "search tools"
+		},
+		{
+			"id": "028d7e5907c7885d",
+			"fromNode": "d8428953fdd7537c",
+			"fromSide": "top",
+			"toNode": "2e4d7d0fd58116b4",
+			"toSide": "bottom",
+			"toEnd": "arrow",
+			"label": "mail, calendar, files"
+		},
+		{
+			"id": "980257007325d874",
+			"fromNode": "02f919145acd5795",
+			"fromSide": "top",
+			"toNode": "2e4d7d0fd58116b4",
+			"toSide": "bottom",
+			"toEnd": "arrow",
+			"label": "unattended runs"
+		}
+	]
+}

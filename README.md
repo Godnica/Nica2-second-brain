@@ -9,8 +9,15 @@ It is the template of the second brain its author uses every day, with every per
 - **Yours, on your disk:** Markdown files in a git repository you own. Connectors (Gmail, Calendar, Drive, GitHub, local graph search) are opt-in.
 - **Works in Obsidian:** live tables (Bases) of projects, tasks, people and daily notes, one board per project, graph view.
 
+## How it works
+
+![How the second brain works: you talk to Claude Code; its skills create and edit notes through a deterministic Python engine (models, new_note.py, write guard, end-of-turn validation and bookkeeping) that keeps the Markdown vault consistent; Obsidian shows the same files](docs/how-it-works.svg)
+
+You only talk. Claude Code picks the skill, creates notes from their model, and every write passes the hooks; at the end of the turn a note that breaks its model sends Claude back to fix it (red arrow). The same diagram is an Obsidian canvas: open [docs/how-it-works.canvas](docs/how-it-works.canvas) in the vault.
+
 ## Contents
 
+- [How it works](#how-it-works)
 - [Why it is deterministic](#why-it-is-deterministic)
 - [Requirements](#requirements)
 - [Installation](#installation)
