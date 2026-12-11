@@ -1,0 +1,12 @@
+name: research
+extends: note
+description: 'A web research dossier produced by /research (file name ''YYYY-MM-DD - topic''): summary,
+  facts, sources, open questions.'
+folder: Research/Web
+title_pattern: '\d{4}-\d{2}-\d{2} - .+'
+title_example: 2026-01-01 - Template
+additional_fields: false
+fields:
+  topic: {type: string, required: true}
+  mode: {type: string, required: false}
+sections: []

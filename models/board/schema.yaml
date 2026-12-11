@@ -1,0 +1,9 @@
+name: board
+extends: note
+description: 'The kanban board of a project (Obsidian Kanban plugin): every task of that project, split
+  into columns. Created together with the project by new_note.py.'
+folder: wiki/boards
+additional_fields: false
+fields:
+  updated: {type: date, required: true}
+sections: []

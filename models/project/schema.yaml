@@ -1,0 +1,14 @@
+name: project
+extends: note
+description: An active, paused or finished project, with its status and links. Every task of a project
+  lives in its board in wiki/boards/.
+folder: wiki/projects
+additional_fields: false
+fields:
+  status:
+    type: string
+    required: true
+    enum: [planned, active, paused, done, reference]
+  updated: {type: date, required: true}
+  area: {type: string, required: false}
+sections: []

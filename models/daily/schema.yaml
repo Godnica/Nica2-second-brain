@@ -1,0 +1,11 @@
+name: daily
+extends: note
+description: 'The journal of a single day: what happened, what was done, saved and ingested, with links
+  to the notes involved. One per date (file name = date). Not a devlog (a work session) nor the
+  operational log (Logs/).'
+folder: wiki/daily
+title_pattern: \d{4}-\d{2}-\d{2}
+title_example: 2026-01-01
+additional_fields: false
+fields: {}
+sections: []

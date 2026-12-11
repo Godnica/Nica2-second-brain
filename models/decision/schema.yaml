@@ -1,0 +1,14 @@
+name: decision
+extends: note
+description: 'An Architecture Decision Record: an important decision with context, rationale and
+  consequences (file name ''YYYY-MM-DD — Title'').'
+folder: wiki/decisions
+title_pattern: '\d{4}-\d{2}-\d{2} — .+'
+title_example: 2026-01-01 — Template
+additional_fields: false
+fields:
+  status:
+    type: string
+    required: true
+    enum: [proposed, decided, in-progress, implemented, superseded, abandoned]
+sections: []

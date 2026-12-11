@@ -1,0 +1,4 @@
+# Core engine (models, validator, hooks): standard library + PyYAML.
+pyyaml>=6.0
+# Tests
+pytest>=8.0

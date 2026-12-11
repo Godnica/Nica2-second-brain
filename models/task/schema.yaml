@@ -1,0 +1,18 @@
+name: task
+extends: note
+description: 'A standalone task (not tied to a project: those go in the project board in wiki/boards/),
+  with status, priority and due date.'
+folder: wiki/tasks
+additional_fields: false
+fields:
+  status:
+    type: string
+    required: true
+    enum: [open, in-progress, waiting, done, cancelled]
+  priority:
+    type: string
+    required: true
+    enum: [high, medium, low]
+  due: {type: date, required: false, not_before: date}
+  completed: {type: date, required: false, not_before: date}
+sections: [Next actions]

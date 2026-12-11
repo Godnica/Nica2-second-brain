@@ -1,0 +1,56 @@
+name: note
+abstract: true               # no object is ever of type note: models only extend it
+description: >
+  Root of every model: the fields and structure shared by every AI-first note in the vault
+  (CLAUDE.md, "AI-first rules for every note"). Never instantiated, only extended.
+additional_fields: false
+
+fields:
+  type:                      # = name of the concrete model
+    type: string
+    required: true
+  date:                      # creation date
+    type: date
+    required: true
+  updated:                   # last meaningful edit, >= date
+    type: date
+    required: false
+  tags:                      # must contain the value of type
+    type: list
+    items: string
+    required: true
+  ai-first:
+    type: bool
+    required: true
+    enum: [true]
+  confidence:                # vocabulary in CLAUDE.md, "AI-first rules for every note"; `mixed` only here, never inline
+    type: string
+    required: false
+    enum: [stated, measured, high, medium, low, speculation, mixed]
+  sources:                   # URLs or wikilinks, as text
+    type: list
+    items: string
+    required: false
+  related-projects:
+    type: list
+    items: wikilink
+    required: false
+  related-people:
+    type: list
+    items: wikilink
+    required: false
+  related-entities:
+    type: list
+    items: wikilink
+    required: false
+  related-concepts:
+    type: list
+    items: wikilink
+    required: false
+  related-decisions:
+    type: list
+    items: wikilink
+    required: false
+
+sections:                    # first "## ..." headings of the body, in this order (no H1: the title is the file name)
+  - For future Claude

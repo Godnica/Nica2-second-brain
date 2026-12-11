@@ -1,0 +1,10 @@
+name: concept
+extends: note
+description: 'An idea, method, framework or pattern (the how/why). Not an entity (who/what) nor an
+  ungraduated idea (wiki/ideas/).'
+folder: wiki/concepts
+additional_fields: false
+fields:
+  auto_generated: {type: bool, required: false}
+  scope: {type: string, required: false}
+sections: []

@@ -1,0 +1,18 @@
+name: entity
+extends: note
+description: >
+  A subject the vault learns about: company, organization, tool, repository, product, service, AI model,
+  server, place, media, or a public figure never met in person (entity-type public-figure). People you
+  actually know go in wiki/people (model person).
+folder: wiki/entities
+additional_fields: false
+fields:
+  entity-type:
+    type: string
+    required: true
+    enum: [company, organization, tool, repository, product, service, ai-model, server, place,
+        public-figure, media]
+  url: {type: string, required: false, pattern: 'https?://\S+'}
+  location: {type: string, required: false}
+  aliases: {type: list, items: string, required: false}
+sections: []

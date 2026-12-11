@@ -1,0 +1,13 @@
+name: research-deep
+extends: note
+description: 'A vault-first + web research produced by /research-deep: the delta between what the vault
+  already knows and the new sources.'
+folder: Research/Deep
+title_pattern: '\d{4}-\d{2}-\d{2} - .+'
+title_example: 2026-01-01 - Template
+additional_fields: false
+fields:
+  topic: {type: string, required: true}
+  mode: {type: string, required: false}
+  vault-baseline-notes: {type: list, items: string, required: false}
+sections: []

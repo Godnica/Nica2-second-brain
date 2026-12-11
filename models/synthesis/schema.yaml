@@ -1,0 +1,8 @@
+name: synthesis
+extends: note
+description: A shortlist/synthesis of directions produced by /idea-discovery (file name 'YYYY-MM-DD -
+  discovery'). Not a single idea.
+folder: wiki/ideas
+additional_fields: false
+fields: {}
+sections: []

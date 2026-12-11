@@ -1,0 +1,28 @@
+# Secrets: never in git. Copy .env.example to .env and fill it in.
+.env
+.env.*
+!.env.example
+.mcp.json
+.claude/settings.local.json
+
+# Raw sources and generated output stay on your machine (folders are kept via .gitkeep)
+raw/**
+!raw/**/
+!raw/**/.gitkeep
+output/**
+!output/.gitkeep
+
+# Obsidian UI state (rewritten constantly by the app, not content)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Runtime
+*.log
+*.pid
+.claude/worktrees/

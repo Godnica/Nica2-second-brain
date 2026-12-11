@@ -1,0 +1,3 @@
+# Append-only files: on merge, lines from both sides add up instead of conflicting.
+wiki/daily/*.md merge=union
+Logs/*.md merge=union

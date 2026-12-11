@@ -1,0 +1,17 @@
+name: idea
+extends: note
+description: 'An idea not yet graduated to a project: a quick capture (/obsidian-capture) or an
+  improvement proposal coming out of an ingest. Promoted with /obsidian-graduate.'
+folder: wiki/ideas
+additional_fields: false
+fields:
+  status:
+    type: string
+    required: false
+    enum: [captured, exploring, promoted, blocked, closed]
+  source: {type: string, required: false}
+  closed: {type: date, required: false, not_before: date}
+  graduated-date: {type: date, required: false, not_before: date}
+  graduated-to: {type: string, required: false}
+  related-tasks: {type: list, items: wikilink, required: false}
+sections: []

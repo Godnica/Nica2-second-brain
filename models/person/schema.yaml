@@ -1,0 +1,21 @@
+name: person
+extends: note
+description: >
+  A person you actually know: personal contact (CRM) or colleague/professional contact. Public figures
+  never met are entities with entity-type public-figure. File name 'First Last', or 'First (context)'
+  when the last name is unknown.
+folder: wiki/people
+# enforced only on creation (new_note.py, hooks/guard_write.py), so older notes are never invalidated
+create_title_pattern: '\S+ \S.*'
+additional_fields: false
+fields:
+  last-interaction: {type: date, required: false}
+  birthday: {type: string, required: false, pattern: '(\d{4}-)?\d{2}-\d{2}'}
+  role: {type: string, required: false}
+  company: {type: string, required: false}
+  email: {type: string, required: false, pattern: '[^@\s]+@[^@\s]+'}
+  location: {type: string, required: false}
+  relationship: {type: string, required: false}
+  relationship-strength: {type: string, required: false}
+  aliases: {type: list, items: string, required: false}
+sections: []

@@ -1,0 +1,8 @@
+name: log
+extends: note
+description: An append-only cumulative record on one theme (e.g. a reading log). Not a devlog (one
+  session) nor the daily operational log (Logs/).
+folder: wiki/logs
+additional_fields: false
+fields: {}
+sections: []
