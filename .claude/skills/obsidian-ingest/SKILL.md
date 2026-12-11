@@ -21,6 +21,7 @@ The argument is a URL, a file path or pasted text. If there is no argument, ask 
 3. Read or fetch the full content:
    - **Articles**: `WebFetch` the page.
    - **PDFs**: read the file directly (in pages if it is long).
+   - **Google Drive links** (Docs, PDFs): read them through the Google Drive connector; if its tools are not available, say so (`python3 scripts/setup.py add google-drive`) and ask for an export of the file.
    - **Pasted text**: use it as is.
    - **Videos (e.g. YouTube)**: if `yt-dlp` is installed, metadata with `yt-dlp --skip-download --print title --print description --print duration_string --print upload_date --print channel "URL"` and subtitles with `yt-dlp --write-auto-sub --sub-lang en --skip-download -o "/tmp/%(id)s" "URL"` (pick the video's language). One attempt per video, never in a loop. Without `yt-dlp`, or if subtitles are blocked: `https://www.youtube.com/oembed?url=URL&format=json` gives title and channel only - ask the user to paste the description or transcript. Never summarize a video you could not read.
    - **Audio**: transcribe with `whisper "<file>" --model base --output_format txt --output_dir /tmp` if `whisper` is installed (`pip install openai-whisper`); otherwise ask the user for a transcript.
