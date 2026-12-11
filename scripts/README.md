@@ -22,6 +22,7 @@ Everything here is plain Python (standard library + PyYAML): no network, no LLM.
 - `build_index.py` — syncs `index.md` with the notes on disk (`--check` to compare only).
 - `build_templates.py` — `Templates/` from the models (`--check` to compare only).
 - `migrate.py` + `migrate_lib.py` — model migrations (see `models/README.md`).
+- `vault_health.py` — structural audit for `/obsidian-health` (duplicates, orphans, broken links, overdue tasks, unsourced external figures); `--json` for Claude.
 - `note_lib.py` — shared primitives: near-identical names, preamble sentence, model schemas.
 
 Tests: `python3 -m pytest -q tests`.

@@ -313,7 +313,9 @@ def test_quoted_claude_md_headings_exist():
     claude_md = ROOT / "CLAUDE.md"
     if not claude_md.is_file():
         pytest.skip("CLAUDE.md not written yet")
-    heads = [l[3:].strip() for l in claude_md.read_text(encoding="utf-8").splitlines() if l.startswith("## ")]
+    # a line may also quote a heading of a docs/ page it links (e.g. docs/vault-rewrite-rules.md)
+    heads = [l[3:].strip() for f in [claude_md, *(ROOT / "docs").glob("*.md")]
+             for l in f.read_text(encoding="utf-8").splitlines() if l.startswith("## ")]
     files = [*(ROOT / ".claude/skills").glob("*/SKILL.md"), *(ROOT / ".claude/agents").glob("*.md"),
              *(ROOT / "models").glob("*/schema.yaml"),
              *(p for p in (ROOT / "scripts").rglob("*") if p.suffix in (".sh", ".py", ".md") and ".venv" not in p.parts)]
@@ -326,3 +328,26 @@ def test_quoted_claude_md_headings_exist():
                 if ".md" not in quoted and not any(h.startswith(quoted) for h in heads):
                     missing.append(f"{path.relative_to(ROOT)}:{n}: {quoted!r}")
     assert missing == [], f"CLAUDE.md headings quoted but missing: {missing}"
+
+
+# --- vault_health: external claims --------------------------------------------
+
+def test_unsourced_claims():
+    import vault_health
+    note = {"content": "---\nsources: [\"https://a\", \"https://b\"]\n---\n# Title 30%\n"
+                       "- Mem0 raised $24M (as of 2026-04, https://x.com)\n- Grew by 40% last year\n",
+            "has_frontmatter": True, "frontmatter": 'sources: ["https://a", "https://b"]'}
+    issues = vault_health.check_unsourced_claims({"wiki/entities/X.md": note, "wiki/people/Y.md": note})
+    assert [i["files"] for i in issues] == [["wiki/entities/X.md"]]
+    assert issues[0]["message"].startswith("1 lines") and "40%" in issues[0]["message"]
+    single = dict(note, frontmatter='sources: ["https://a"]',
+                  content=note["content"].replace("last year", "in 2025"))
+    assert vault_health.check_unsourced_claims({"wiki/entities/X.md": single}) == []
+
+
+def test_skills_use_new_note_types_that_exist():
+    """Every `new_note.py <type>` quoted by a skill names a real model."""
+    types = set(note_lib.load_schemas(ROOT))
+    used = {m for p in (ROOT / ".claude/skills").glob("*/SKILL.md")
+            for m in re.findall(r"new_note\.py ([a-z-]+) ", p.read_text(encoding="utf-8"))}
+    assert used and used <= types, used - types
