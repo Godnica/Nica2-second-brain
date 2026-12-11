@@ -33,8 +33,13 @@ To add an agent: copy `morning-briefing.md`, change `name` and `description`, gi
 - Settings: `SECOND_BRAIN_EMBED_MODEL` / `SECOND_BRAIN_EMBED_DIM` (change both, then `build --full`), `OLLAMA_URL`.
 - Tests: `scripts/graph/.venv/bin/python -m pytest -q tests` (the graph tests are skipped under a Python without the graph packages).
 
+## Setup and connectors
+
+`setup.py` (run it in a terminal, not through Claude: it asks for keys with hidden input) checks the prerequisites, creates `.env` from `.env.example`, and walks through the connector catalog: claude.ai connectors (Gmail, Google Calendar, Google Drive: no key, switched on in the claude.ai account), the local graph search (`graph/install.sh`), remote MCP servers with a key (GitHub). Keys are written into `.mcp.json` (mode 0600) and the chosen servers are pre-approved in `.claude/settings.local.json`; all three files are in `.gitignore`, and `.claude/settings.json` denies Claude reading `.env` and `.mcp.json`. `status` shows what is configured without secrets; `add <name>` / `remove <name>` change one connector. Any MCP server outside the catalog: `claude mcp add --scope project ...`.
+
 ## Main scripts
 
+- `setup.py` — guided setup of prerequisites, `.env` and connectors (see above).
 - `new_note.py <type> "<title>"` — creates a note from its model (folder, name, frontmatter; for `project` also the board); `--list` shows the types.
 - `onboarding.py` — turns the `/onboarding` interview (a JSON of answers) into `SOUL.md`, `CRITICAL_FACTS.md`, the owner's person note and their projects; validates everything on a scratch copy before writing; `example` prints the answers format.
 - `validate_vault.py` — validator (`<file>` | `--changed` | `--all`).

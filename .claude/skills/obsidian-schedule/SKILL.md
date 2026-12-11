@@ -5,7 +5,7 @@ description: Create or move a Google Calendar event - standalone, from a vault t
 
 Execute `/obsidian-schedule $ARGUMENTS`:
 
-This skill writes to Google Calendar through the Google Calendar connector (tools `list_events`, `create_event`, `update_event`, `suggest_time`, `list_calendars`, whatever their prefix). If those tools are not available, say that the Google Calendar connector is not enabled (README, "Connectors") and stop.
+This skill writes to Google Calendar through the Google Calendar connector (tools `list_events`, `create_event`, `update_event`, `suggest_time`, `list_calendars`, whatever their prefix). If those tools are not available, say that the Google Calendar connector is not enabled (`python3 scripts/setup.py add google-calendar` explains how) and stop.
 
 Three modes, chosen from the shape of the first argument:
 

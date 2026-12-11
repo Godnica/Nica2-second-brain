@@ -15,7 +15,12 @@
       "Bash(python3 scripts/validate_vault.py *)",
       "Bash(python3 scripts/build_index.py *)",
       "WebFetch",
-      "Bash(python3 scripts/onboarding.py *)"
+      "Bash(python3 scripts/onboarding.py *)",
+      "Bash(python3 scripts/setup.py status)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.mcp.json)"
     ]
   },
   "hooks": {

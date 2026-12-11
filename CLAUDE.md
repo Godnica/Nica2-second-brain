@@ -45,6 +45,10 @@ When the owner asks what the vault knows about a topic ("what do we have on X", 
 
 The graph is derived data, never the source of truth: if it disagrees with the files, the files win (`scripts/graph/run.sh build --full` rebuilds it). With a known path or name, `Read` it directly. `index.md` is the catalog by type: use it to list (all projects, all people), not to search.
 
+## Connectors
+
+Tools from connectors (claude.ai connectors such as Gmail, Google Calendar, Google Drive; MCP servers in `.mcp.json`) are optional: the owner chose them with `python3 scripts/setup.py`. If a request or a skill needs a connector whose tools you do not have, say which one is missing and how to add it (`python3 scripts/setup.py add <name>`, or claude.ai Settings → Connectors), then stop: never improvise a workaround with scripts, API calls or the owner's credentials. Reading through a connector is fine when the request needs it; sending, creating, sharing or deleting something outside the vault (a mail, an event, a file) needs the owner's explicit yes in this conversation.
+
 ## Propagation
 
 **Automatic, at the end of every turn** (`scripts/hooks/post_turn.py`): a line in `Logs/YYYY-MM-DD.md` if the turn changed files and no skill already wrote one, links to new notes in today's daily note, `index.md`. `new_note.py project` also creates the board. Do not redo them by hand.

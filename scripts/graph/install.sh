@@ -6,7 +6,8 @@
 #   2. checks Ollama and pulls the embedding model (without Ollama, search is lexical only)
 #   3. builds scripts/graph/graph.db from the vault (derived data, out of git, rebuildable)
 #   4. registers the MCP server "second-brain-graph" in .mcp.json (out of git: it holds local paths)
-# After it: restart Claude Code in the vault and approve the project MCP server when asked.
+#      and pre-approves it in .claude/settings.local.json
+# After it: restart Claude Code in the vault.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 GRAPH="$ROOT/scripts/graph"
@@ -31,20 +32,7 @@ echo "==> 3/4 building the graph (embeddings can take a few minutes on a large v
 "$GRAPH/run.sh" build --full
 
 echo "==> 4/4 registering the MCP server in .mcp.json"
-"$GRAPH/.venv/bin/python" - "$ROOT" <<'PY'
-import json, sys
-from pathlib import Path
-root = Path(sys.argv[1])
-path = root / ".mcp.json"
-data = json.loads(path.read_text()) if path.exists() else {}
-data.setdefault("mcpServers", {})["second-brain-graph"] = {
-    "command": str(root / "scripts/graph/.venv/bin/python"),
-    "args": ["-m", "graph.mcp_server"],
-    "env": {"PYTHONPATH": str(root / "scripts"), "SECOND_BRAIN_VAULT": str(root)},
-}
-path.write_text(json.dumps(data, indent=2) + "\n")
-print(f"    {path} updated")
-PY
+python3 "$ROOT/scripts/setup.py" add-graph
 
-echo "Done. Restart Claude Code in $ROOT and approve 'second-brain-graph' when asked."
+echo "Done. Restart Claude Code in $ROOT and approve 'second-brain-graph' if asked, and check with /mcp that it is connected."
 echo "The graph refreshes itself after every turn that changes notes; a nightly full rebuild is optional (README, Automation)."

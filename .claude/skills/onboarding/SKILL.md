@@ -37,4 +37,4 @@ Show a compact summary of what will be saved (one line per field, the project li
 
 - Tell the user what was created (SOUL.md, CRITICAL_FACTS.md, their person note, one project note + board per project) and that they can edit SOUL.md at any time.
 - From now on use the name, persona, languages and pronouns in SOUL.md. CRITICAL_FACTS.md is loaded in every new session; SOUL.md is read on demand.
-- Suggest the next step: connecting the tools they want (see README, "Connectors").
+- Suggest the next step: connecting the tools they want with `python3 scripts/setup.py` (run it in a terminal: it asks for keys with hidden input, so they never pass through the chat).
