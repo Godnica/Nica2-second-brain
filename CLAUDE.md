@@ -77,6 +77,7 @@ Every typed note lives in its model's folder (`new_note.py --list`). What the mo
 - `raw/`: original sources, append-only (enforced by a hook) and kept out of git. `raw/inbox/` for things to process, `raw/processed/` once processed, `raw/articles/` and `raw/pdfs/` for ingested sources.
 - `Logs/`: operational log by day, `**HH:MM** - <operation> | <what>`, where operation is the skill without `obsidian-`, `agent <name>` or `direct`.
 - `output/`: generated files, one subfolder per kind; out of git.
+- `.claude/agents/`: agents for unattended runs (`scripts/run-agent.sh <name>`); they start only when the owner asks or a schedule they set up fires, never on your own initiative.
 - `Canvas/`: Obsidian canvases (`.canvas`).
 - `Bases/`: Obsidian views over the model enums. `Templates/`: generated from the models, never edited by hand.
 - `docs/vault-rewrite-rules.md`: the rewrite rules read by `/obsidian-ingest` and `/research-deep`.

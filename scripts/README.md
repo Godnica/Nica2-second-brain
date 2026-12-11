@@ -14,6 +14,16 @@ Everything here is plain Python (standard library + PyYAML): no network, no LLM.
 | `Stop` | `validate_vault.py --hook`, then `hooks/post_turn.py` | validates the notes changed in the turn (blocks up to 3 times until they are fixed); if they pass: a line in `Logs/`, links to new notes in today's daily, `index.md` refreshed |
 | `SubagentStop` | `validate_vault.py --hook` | validates the notes changed by the subagent |
 
+## Agents and unattended runs
+
+Agents live in `.claude/agents/<name>.md`: a frontmatter (`name`, `description`, `tools`, `model`) and a body that becomes the agent's system prompt. Shipped: `morning-briefing` (read-only) and `nightly-review` (fixes only safe gaps, reports the rest).
+
+- `run-agent.sh <agent> [--prompt "<extra input>"]` runs an agent with `claude -p --agent`, so its `tools:` and `model:` are enforced.
+- `run-command.sh <skill> [argument] [--prompt "<extra constraint>"]` runs a skill unattended (e.g. `obsidian-review weekly`).
+- Both save the final reply in `output/agents/<name>/YYYY-MM-DD-HHMM.md`, log to `output/agents/runs.log`, and pipe the reply to `SECOND_BRAIN_NOTIFY_CMD` if `.env` defines it. Nothing leaves the machine otherwise.
+
+To add an agent: copy `morning-briefing.md`, change `name` and `description`, give it the narrowest `tools:` that does the job (unattended runs skip permission prompts), use `model: sonnet` for reading and summarizing, `opus` for work that writes to the vault, and start the body by reading `CRITICAL_FACTS.md`. Use `status`/`priority` values only from the models: a test checks it.
+
 ## Main scripts
 
 - `new_note.py <type> "<title>"` — creates a note from its model (folder, name, frontmatter; for `project` also the board); `--list` shows the types.
